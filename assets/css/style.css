@@ -2394,3 +2394,6 @@ html:has(.lightbox.open) .cursor-dot,html:has(.lightbox.open) .cursor-ring,html.
 
 /* testimonials: cards fit small screens */
 @media (max-width:700px){.testi.mq .hc,.testi.few .hc{width:min(610px,calc(100vw - 56px))!important}}
+
+/* about: photo only sticks beside the text on wide screens */
+@media (max-width:860px){.about-grid .photo-card{position:relative;top:auto}}
