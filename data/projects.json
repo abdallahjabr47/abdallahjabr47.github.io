@@ -334,7 +334,41 @@
       "src": "assets/uploads/foras/walkthrough.mp4",
       "poster": "assets/uploads/foras/walkthrough-poster.webp",
       "title": ""
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#0086B2"
+      },
+      {
+        "name": "Action",
+        "hex": "#17B18D"
+      },
+      {
+        "name": "Accent",
+        "hex": "#DF4C39"
+      },
+      {
+        "name": "Highlight",
+        "hex": "#F9BE67"
+      },
+      {
+        "name": "Background",
+        "hex": "#F8F8F8"
+      },
+      {
+        "name": "Surface",
+        "hex": "#E7F1EE"
+      },
+      {
+        "name": "Text",
+        "hex": "#0D0B0A"
+      },
+      {
+        "name": "Muted",
+        "hex": "#999999"
+      }
+    ]
   },
   {
     "slug": "momyt-meet",
@@ -661,7 +695,29 @@
       "src": "assets/uploads/sip-cafe/walkthrough.mp4",
       "poster": "assets/uploads/sip-cafe/walkthrough-poster.webp",
       "title": ""
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#174735"
+      },
+      {
+        "name": "Secondary",
+        "hex": "#295A47"
+      },
+      {
+        "name": "Background",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Surface",
+        "hex": "#ECF0EF"
+      },
+      {
+        "name": "Border",
+        "hex": "#C5C5C5"
+      }
+    ]
   },
   {
     "slug": "xchange",
@@ -861,7 +917,33 @@
       "poster": "assets/uploads/xchange/walkthrough-poster.webp",
       "title": ""
     },
-    "featuredRank": 5
+    "featuredRank": 5,
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#FF6600"
+      },
+      {
+        "name": "Brand",
+        "hex": "#A35522"
+      },
+      {
+        "name": "Background",
+        "hex": "#010101"
+      },
+      {
+        "name": "Surface",
+        "hex": "#202224"
+      },
+      {
+        "name": "Text",
+        "hex": "#FFFFFF"
+      },
+      {
+        "name": "Muted",
+        "hex": "#444444"
+      }
+    ]
   },
   {
     "slug": "mazadak",
@@ -1100,7 +1182,29 @@
       "poster": "assets/uploads/mazadak/walkthrough-poster.webp",
       "title": ""
     },
-    "coverShot": "assets/uploads/mazadak/06-home.webp"
+    "coverShot": "assets/uploads/mazadak/06-home.webp",
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#171717"
+      },
+      {
+        "name": "Accent",
+        "hex": "#FB3C75"
+      },
+      {
+        "name": "Background",
+        "hex": "#FAFAFA"
+      },
+      {
+        "name": "Border",
+        "hex": "#E0E0E0"
+      },
+      {
+        "name": "Muted",
+        "hex": "#969696"
+      }
+    ]
   },
   {
     "slug": "minicity",
@@ -1394,7 +1498,33 @@
       "poster": "assets/uploads/minicity/walkthrough-poster.webp",
       "title": ""
     },
-    "coverShot": "assets/uploads/minicity/03-home.webp"
+    "coverShot": "assets/uploads/minicity/03-home.webp",
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#171717"
+      },
+      {
+        "name": "Accent",
+        "hex": "#DF496E"
+      },
+      {
+        "name": "Soft blue",
+        "hex": "#85A9C6"
+      },
+      {
+        "name": "Background",
+        "hex": "#F6F8FC"
+      },
+      {
+        "name": "Border",
+        "hex": "#BFC0C4"
+      },
+      {
+        "name": "Muted",
+        "hex": "#878789"
+      }
+    ]
   },
   {
     "slug": "ruckaroo",
@@ -1674,7 +1804,33 @@
     "gallery": {
       "after": [],
       "before": []
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#085345"
+      },
+      {
+        "name": "Accent",
+        "hex": "#FA5D25"
+      },
+      {
+        "name": "Background",
+        "hex": "#F7FDFF"
+      },
+      {
+        "name": "Surface",
+        "hex": "#E8F1F3"
+      },
+      {
+        "name": "Muted",
+        "hex": "#A4A5A9"
+      },
+      {
+        "name": "Text",
+        "hex": "#030303"
+      }
+    ]
   },
   {
     "slug": "afyti",
@@ -1911,7 +2067,29 @@
       "src": "assets/uploads/worldclockr/walkthrough.mp4",
       "poster": "assets/uploads/worldclockr/walkthrough-poster.webp",
       "title": ""
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#FF557A"
+      },
+      {
+        "name": "Secondary",
+        "hex": "#8B3647"
+      },
+      {
+        "name": "Background",
+        "hex": "#171717"
+      },
+      {
+        "name": "Surface",
+        "hex": "#2F2F2F"
+      },
+      {
+        "name": "Text",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "slug": "shoof-hazzak",
@@ -2107,7 +2285,33 @@
           "label": "In-game guide"
         }
       ]
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#7F47E9"
+      },
+      {
+        "name": "Light",
+        "hex": "#9A75F8"
+      },
+      {
+        "name": "Deep",
+        "hex": "#1D1133"
+      },
+      {
+        "name": "Background",
+        "hex": "#08080A"
+      },
+      {
+        "name": "Surface",
+        "hex": "#1E1D22"
+      },
+      {
+        "name": "Text",
+        "hex": "#FFFFFF"
+      }
+    ]
   },
   {
     "slug": "portfolio-site",
@@ -2233,7 +2437,51 @@
     "gallery": {
       "before": [],
       "after": []
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#1452B8"
+      },
+      {
+        "name": "Sky",
+        "hex": "#4F86E6"
+      },
+      {
+        "name": "Mint",
+        "hex": "#5FB894"
+      },
+      {
+        "name": "Sand",
+        "hex": "#D8A960"
+      },
+      {
+        "name": "Lilac",
+        "hex": "#A497DB"
+      },
+      {
+        "name": "Night",
+        "hex": "#07080B"
+      },
+      {
+        "name": "Surface",
+        "hex": "#12141B"
+      }
+    ],
+    "dsFonts": [
+      {
+        "name": "Inter",
+        "role": "Headings, body & UI"
+      },
+      {
+        "name": "Manrope",
+        "role": "Accent italic"
+      },
+      {
+        "name": "Alexandria",
+        "role": "Arabic"
+      }
+    ]
   },
   {
     "slug": "boxchampy",
@@ -2327,6 +2575,24 @@
       "src": "assets/uploads/boxchampy/walkthrough.mp4",
       "poster": "assets/uploads/boxchampy/walkthrough-poster.webp",
       "title": ""
-    }
+    },
+    "dsColors": [
+      {
+        "name": "Primary",
+        "hex": "#EE4444"
+      },
+      {
+        "name": "Black",
+        "hex": "#000000"
+      },
+      {
+        "name": "Light",
+        "hex": "#E8E8E8"
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF"
+      }
+    ]
   }
 ]

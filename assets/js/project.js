@@ -224,6 +224,17 @@
         <h2 class="h-md" data-split>Problems <em class="serif">&amp; solutions</em></h2>
         ${p.challenges.map((c, i) => `<div class="chal glass" data-reveal><div><small style="color:var(--red)">CHALLENGE ${String(i + 1).padStart(2, '0')}</small><p>${esc(c.challenge)}</p></div><div><small style="color:var(--green)">SOLUTION</small><p style="color:var(--ink2)">${esc(c.solution)}</p></div></div>`).join('')}`);
     }
+    const dsC = (p.dsColors || []).filter((c) => c && /^#[0-9a-f]{3,8}$/i.test(String(c.hex || '').trim())), dsF = (p.dsFonts || []).filter((f) => f && f.name);
+    if (dsC.length || dsF.length) {
+      dsF.forEach((f) => { if (/^(Inter|Manrope|Alexandria|Cairo)$/i.test(f.name)) return; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.name.trim()).replace(/%20/g, '+')}:wght@400;600;700&display=swap`; document.head.appendChild(l); });
+      add('system', 'Design system', `
+        <span class="k" data-reveal>%N% · DESIGN SYSTEM</span>
+        <h2 class="h-md" data-split>The <em class="serif">building blocks</em></h2>
+        <div class="ds" data-reveal>
+          ${dsC.length ? `<div class="ds-block"><div class="ds-lab">Colours</div><div class="ds-sws">${dsC.map((c, i) => `<button type="button" class="ds-sw" data-copy="${esc(c.hex.trim().toUpperCase())}" data-cursor="Copy" style="--c:${esc(c.hex.trim())};--d:${i * 50}ms" aria-label="Copy ${esc(c.name || 'colour')} ${esc(c.hex.trim().toUpperCase())}"><span class="ds-chip"></span><b>${esc(c.name || '')}</b><small>${esc(c.hex.trim().toUpperCase())}</small></button>`).join('')}</div></div>` : ''}
+          ${dsF.length ? `<div class="ds-block"><div class="ds-lab">Typography</div><div class="ds-fonts">${dsF.map((f) => `<div class="ds-font glass" style="--ff:'${esc(f.name.trim().replace(/'/g, ''))}'"><span class="ds-aa">Aa</span><div><b>${esc(f.name.trim())}</b>${f.role ? `<small>${esc(f.role)}</small>` : ''}<span class="ds-abc">ABCDEFGHIJKLM abcdefghijklm 0123456789</span></div></div>`).join('')}</div></div>` : ''}
+        </div>`);
+    }
     const gal = p.gallery || {};
     const before = (gal.before || []).filter((g) => g && (g.label || g.image));
     const after = (gal.after || []).filter((g) => g && (g.label || g.image));
@@ -418,3 +429,11 @@
     main.innerHTML = `<section class="container notfound"><h1 class="h-md">Couldn't load projects</h1><p class="muted">Open the site through a web server (see README). On GitHub Pages this works automatically.</p></section>`;
   });
 })();
+
+/* design system: click a colour to copy its hex */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('.ds-sw[data-copy]'); if (!b) return;
+  const hex = b.dataset.copy, sm = b.querySelector('small');
+  const done = () => { sm.textContent = 'Copied'; b.classList.add('copied'); clearTimeout(b._t); b._t = setTimeout(() => { sm.textContent = hex; b.classList.remove('copied'); }, 1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, done); else done();
+});

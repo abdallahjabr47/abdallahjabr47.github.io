@@ -466,6 +466,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
   const avMark = () => { const c = $('#edForm [data-k="availabilityOn"]'); if (!c) return; const fs = c.closest('fieldset'); fs.classList.toggle('is-part-off', !c.checked); const n = $('.off-note', fs); if (!c.checked && !n) $('.av-head', fs).insertAdjacentHTML('afterend', OFF_NOTE); if (c.checked && n) n.remove(); };
   document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-k="availabilityOn"]')) avMark(); });
   /* the Light mode switch takes effect in the editor straight away */
+  document.addEventListener('input', (e) => { const t = e.target; if (!t.matches) return; if (t.matches('[data-ds-pick]')) { const h = t.parentElement.querySelector('[data-r="hex"]'); h.value = t.value.toUpperCase(); h.dispatchEvent(new Event('input', { bubbles: true })); } else if (t.matches('.ds-hex [data-r="hex"]') && /^#[0-9a-f]{6}$/i.test(t.value.trim())) t.parentElement.querySelector('[data-ds-pick]').value = t.value.trim(); });
   document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-k="lightMode"]')) window.Site.lightMode(e.target.checked); });
   document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('[data-sec-show]')) { const k = e.target.dataset.secShow; content.hidden = (content.hidden || []).filter((x) => x !== k).concat(e.target.checked ? [] : [k]); syncPartOff(); drawTabs(); } });
   document.addEventListener('change', (e) => {
@@ -555,6 +556,8 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
   const riCard = (label, body) => `<div class="rep-item ri" data-row><div class="ri-h"><span class="ri-n"></span><span class="ri-l">${label}</span><span class="ri-acts"><button type="button" class="ri-b" data-mv-row="-1" aria-label="Move up" title="Move up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button type="button" class="ri-b" data-mv-row="1" aria-label="Move down" title="Move down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button type="button" class="ri-b del" data-del-row aria-label="Remove" title="Remove">${TRASH}</button></span></div><div class="ri-body">${body}</div></div>`;
   function repRow(kind, a = {}) {
     if (kind === 'process') return riCard('Step', `<label class="f">Step name<input class="ri-title" data-r="title" value="${esc(a.title || '')}" placeholder="e.g. Research"></label><label class="f">Description<textarea data-r="desc" rows="2" placeholder="What happened in this step">${esc(a.desc || '')}</textarea></label>`);
+    if (kind === 'dsColors') return riCard('Colour', `<div class="ri-2 ri-ds"><label class="f">Name<input data-r="name" value="${esc(a.name || '')}" placeholder="Primary"></label><label class="f">Hex<span class="ds-hex"><input type="color" data-ds-pick value="${/^#[0-9a-f]{6}$/i.test(a.hex || '') ? esc(a.hex) : '#000000'}" aria-label="Pick colour"><input data-r="hex" value="${esc(a.hex || '')}" placeholder="#1452B8"></span></label></div>`);
+    if (kind === 'dsFonts') return riCard('Typeface', `<div class="ri-2"><label class="f">Font name<input data-r="name" value="${esc(a.name || '')}" placeholder="Inter"></label><label class="f">Used for<input data-r="role" value="${esc(a.role || '')}" placeholder="Headings & body"></label></div>`);
     if (kind === 'challenges') return riCard('Challenge', `<div class="ri-2"><label class="f">Challenge<textarea data-r="challenge" rows="2" placeholder="What was hard">${esc(a.challenge || '')}</textarea></label><label class="f">Solution<textarea data-r="solution" rows="2" placeholder="How you solved it">${esc(a.solution || '')}</textarea></label></div>`);
     if (kind === 'testimonials') return riCard('Testimonial', `<label class="f">Quote<textarea data-r="quote" rows="2" placeholder="What they said about working with you">${esc(a.quote || '')}</textarea></label><div class="ri-2"><label class="f">Name<input data-r="name" value="${esc(a.name || '')}" placeholder="Full name"></label><label class="f">Role &amp; company<input data-r="role" value="${esc(a.role || '')}" placeholder="CTO, Homyt"></label></div><label class="f">Profile link <small>(optional: LinkedIn, Instagram…)</small><input data-r="url" value="${esc(a.url || '')}" placeholder="https://"></label><div class="f"><span>Profile photo <small>(optional, square works best)</small></span><div class="rec-img t-photo">${recImgHTML(a.image || '')}</div></div>`);
     if (kind === 'recognition') {
@@ -778,6 +781,11 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
 
       <fieldset><legend>Process</legend>${rep('process', p.process, 'Add step')}</fieldset>
       <fieldset><legend>Challenges &amp; solutions</legend>${rep('challenges', p.challenges, 'Add challenge')}</fieldset>
+      <fieldset><legend>Design system</legend>
+        <p class="hint">The colours and typefaces of this project, shown as a small section on its page. Leave both empty to hide it.</p>
+        <div class="f">Colours</div>${rep('dsColors', p.dsColors, 'Add colour')}
+        <div class="f">Typefaces</div>${rep('dsFonts', p.dsFonts, 'Add typeface')}
+      </fieldset>
 
       <fieldset><legend>Design gallery</legend>
         <p class="hint">“After” is the final design. Add “Before” screens too if you redesigned something — visitors get a Before / After switch.</p>
@@ -1158,6 +1166,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
     p.slug = slugify(p.slug);
     $$('[data-rep]', form).forEach((box) => {
       p[box.dataset.rep] = $$('[data-row]', box).map((row) => { const o = {}; $$('[data-r]', row).forEach((f) => { o[f.dataset.r] = f.value.trim(); }); return o; }).filter((o) => Object.values(o).some(Boolean));
+      if ((box.dataset.rep === 'dsColors' || box.dataset.rep === 'dsFonts') && !p[box.dataset.rep].length) delete p[box.dataset.rep];
       if (box.dataset.rep === 'links') { p.links = p.links.filter((l) => l.url); delete p.liveUrl; if (!p.links.length) delete p.links; }
     });
     $$('[data-imgs]', form).forEach((box) => {
