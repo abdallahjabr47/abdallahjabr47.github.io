@@ -454,10 +454,11 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
     const off = !sw.checked;
     /* one switch covers the whole tab: say what it hides */
     const head = sw.closest('.wt-head');
-    if (head && !$('.part-note', head.parentElement)) {
+    if (head && !head.nextElementSibling?.classList.contains('part-note')) {
       const extra = sub.kind === 'projects' ? ['the project cards'] : sub.kind === 'experience' ? ['the roles'] : $$('#edForm > fieldset[data-g]').filter((f) => !f.hidden).map((f) => $('legend', f).textContent.replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()));
       if (extra.length) head.insertAdjacentHTML('afterend', `<p class="part-note">One switch for the whole section: it shows or hides the text here together with ${extra.length > 1 ? extra.slice(0, -1).join(', ') + ' and ' + extra[extra.length - 1] : extra[0]}.</p>`);
     }
+    if (head && head.parentElement) $$(':scope > .part-note', head.parentElement).slice(1).forEach((n) => n.remove());
     $('#plist').classList.toggle('is-part-off', off && !$('#plist').hidden);
     $$('#edForm > fieldset[data-g]').forEach((f) => { if (!f.hidden) f.classList.toggle('is-part-off', off); });
     drawTabs();
