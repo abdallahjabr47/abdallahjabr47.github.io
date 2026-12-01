@@ -2393,7 +2393,16 @@ html:has(.lightbox.open) .cursor-dot,html:has(.lightbox.open) .cursor-ring,html.
 .testi .hc .who{margin-top:auto;padding-top:14px}
 
 /* testimonials: cards fit small screens */
-@media (max-width:700px){.testi.mq .hc,.testi.few .hc{width:min(610px,calc(100vw - 56px))!important}}
+@media (max-width:700px){
+.testi.mq .hc{width:min(272px,74vw)!important;padding:20px 18px 16px;gap:12px;border-radius:18px}
+.testi.few .hc{width:min(610px,calc(100vw - 48px))!important;padding:22px 20px 18px}
+.testi.mq .hc blockquote,.testi.few .hc blockquote{font-size:14.5px;line-height:1.6}
+.testi .hc .qm{font-size:44px;height:16px}
+.testi .hc .who{padding-top:8px;gap:11px}.testi .who img,.testi .who .av{width:38px;height:38px}
+.testi .who b{font-size:14px}.testi .who small{font-size:12.5px;line-height:1.45}
+.testi.mq .mq-set{gap:14px;padding-right:14px}
+.testi.mq{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+}
 
 /* about: photo only sticks beside the text on wide screens */
 @media (max-width:860px){.about-grid .photo-card{position:relative;top:auto}}
