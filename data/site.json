@@ -7,7 +7,7 @@
   "behance": "",
   "dribbble": "",
   "github": "",
-  "cv": "assets/cv-mwxkunzx.pdf",
+  "cv": "assets/cv-mx4ukomq.pdf",
   "availability": "",
   "testimonials": [
     {
@@ -25,10 +25,11 @@
       "image": "assets/uploads/testimonials/layth-abufarha.webp"
     },
     {
+      "quote": "What I admire most about his approach is how he integrates Human-Centered Design into his thinking and decision-making. He goes beyond visual aesthetics to understand users, challenge assumptions, and translate real human needs into meaningful digital experiences. His ability to combine empathy, strategic thinking, and product design makes him a valuable collaborator and a thoughtful designer.",
       "name": "Ramez Jaber",
       "role": "Founder at RADI · Consultant at Deout · Ex-digital media & marketing at Sbitany, Ooredoo & Jawwal",
-      "image": "assets/uploads/testimonials/ramez-jaber.webp",
-      "quote": "What I admire most about his approach is how he integrates Human-Centered Design into his thinking and decision-making. He goes beyond visual aesthetics to understand users, challenge assumptions, and translate real human needs into meaningful digital experiences. His ability to combine empathy, strategic thinking, and product design makes him a valuable collaborator and a thoughtful designer."
+      "url": "",
+      "image": "assets/uploads/testimonials/ramez-jaber.webp"
     }
   ],
   "recognition": [
@@ -158,5 +159,5 @@
     "assets/uploads/foras/14-dash-en.webp"
   ],
   "cvName": "Abdallah_Jabr_Resume.pdf",
-  "cvUpdated": "2026-11-26T13:17:31.773Z"
+  "cvUpdated": "2026-12-01T15:24:05.428Z"
 }
