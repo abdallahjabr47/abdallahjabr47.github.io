@@ -454,7 +454,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
     const off = !sw.checked;
     /* one switch covers the whole tab: say what it hides */
     const head = sw.closest('.wt-head');
-    if (head && !head.nextElementSibling?.classList.contains('part-note')) {
+    if (head && !$('.part-note', head.parentElement)) {
       const extra = sub.kind === 'projects' ? ['the project cards'] : sub.kind === 'experience' ? ['the roles'] : $$('#edForm > fieldset[data-g]').filter((f) => !f.hidden).map((f) => $('legend', f).textContent.replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase()));
       if (extra.length) head.insertAdjacentHTML('afterend', `<p class="part-note">One switch for the whole section: it shows or hides the text here together with ${extra.length > 1 ? extra.slice(0, -1).join(', ') + ' and ' + extra[extra.length - 1] : extra[0]}.</p>`);
     }
@@ -926,11 +926,11 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
           </section>`).join('')}
         </div>
       </div>`;
-    const grow = (t) => { if (t.dataset.fx || !t.isConnected || !t.offsetWidth) return; t.dataset.fx = '1'; t.style.height = ''; const one = t.clientHeight; if (t.scrollHeight > one + 4) t.classList.add(t.value.length > 220 || /Paragraph|FAQ answer/.test((t.closest('.wt-field') && t.closest('.wt-field').textContent) || '') ? 'ta-long' : 'ta-mid'); eqRow(t); };
+    /* fixed heights by field type, never by how much text is in it, so boxes don't change size after editing or saving */
+    const SZ_LONG = /^(Paragraph|FAQ answer)\b/i, SZ_MID = /^(Description|Detail|Small text|FAQ question|Main heading|Quote)\b/i;
+    const grow = (t) => { if (t.dataset.fx || !t.isConnected) return; t.dataset.fx = '1'; t.style.height = ''; const l = labOf(t).trim(); t.classList.remove('ta-long', 'ta-mid'); if (SZ_LONG.test(l)) t.classList.add('ta-long'); else if (SZ_MID.test(l)) t.classList.add('ta-mid'); };
     /* cards side by side: the same field gets the same height in every card */
     const labOf = (t) => ((t.closest('.wt-field') && $('.wt-lab span', t.closest('.wt-field'))) || {}).textContent || '';
-    const eqRow = (t) => { const g = t.closest('.cgrid'); if (!g) return; const cls = t.classList.contains('ta-long') ? 'ta-long' : t.classList.contains('ta-mid') ? 'ta-mid' : ''; if (!cls) return; const l = labOf(t);
-      $$('textarea', g).forEach((x) => { if (x !== t && labOf(x) === l && !x.classList.contains('ta-long')) { x.classList.remove('ta-mid'); x.classList.add(cls); x.dataset.fx = '1'; } }); };
     /* sections that are switched off: dim them and say so */
     const markSec = (sec$) => { const off = !$('[data-sec-show],[data-part-show]', sec$).checked; sec$.classList.toggle('sec-off', off); const note = $('.off-note', sec$); if (off && !note) $('.wt-head', sec$).insertAdjacentHTML('afterend', OFF_NOTE); if (!off && note) note.remove(); };
     $$('.wt-sec', form).forEach(markSec);
