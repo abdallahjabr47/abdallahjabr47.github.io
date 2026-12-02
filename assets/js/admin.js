@@ -559,8 +559,8 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
     if (kind === 'dsColors') return riCard('Colour', `<div class="ri-2 ri-ds"><label class="f">Name<input data-r="name" value="${esc(a.name || '')}" placeholder="Primary"></label><label class="f">Hex<span class="ds-hex"><input type="color" data-ds-pick value="${/^#[0-9a-f]{6}$/i.test(a.hex || '') ? esc(a.hex) : '#000000'}" aria-label="Pick colour"><input data-r="hex" value="${esc(a.hex || '')}" placeholder="#1452B8"></span></label></div>`);
     if (kind === 'dsFonts') return riCard('Typeface', `<div class="ri-2"><label class="f">Font name<input data-r="name" value="${esc(a.name || '')}" placeholder="Inter"></label><label class="f">Used for<input data-r="role" value="${esc(a.role || '')}" placeholder="Headings & body"></label></div>`);
     if (kind === 'challenges') return riCard('Challenge', `<div class="ri-2"><label class="f">Challenge<textarea data-r="challenge" rows="2" placeholder="What was hard">${esc(a.challenge || '')}</textarea></label><label class="f">Solution<textarea data-r="solution" rows="2" placeholder="How you solved it">${esc(a.solution || '')}</textarea></label></div>`);
-    if (kind === 'testimonials') { const open = !a.name; const MV = (d, l, pth) => `<button class="ib ico" type="button" data-mv-row="${d}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pth}"/></svg></button>`;
-      return `<div class="rep-item rec-row tst-row${open ? ' open' : ''}" data-row><div class="rr-h" data-rec-toggle role="button" tabindex="0" aria-expanded="${open}"><span class="rr-mini"${a.image ? ` style="background-image:url('${esc(imgURL(a.image))}')"` : ''}></span><span class="rr-ht"><b>${esc(a.name || 'New testimonial')}</b><small>${esc(a.role || '')}</small></span><span class="rr-acts">${MV('-1', 'Move up', 'M12 19V5M6 11l6-6 6 6')}${MV('1', 'Move down', 'M12 5v14M6 13l6 6 6-6')}<button class="ib ico danger" type="button" data-del-row aria-label="Delete this testimonial" title="Delete">${IC.del}</button></span><svg class="rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="rr-b"><label class="f">Quote<textarea data-r="quote" rows="2" placeholder="What they said about working with you">${esc(a.quote || '')}</textarea></label><div class="ri-2"><label class="f">Name<input data-r="name" value="${esc(a.name || '')}" placeholder="Full name"></label><label class="f">Role &amp; company<input data-r="role" value="${esc(a.role || '')}" placeholder="CTO, Homyt"></label></div><label class="f">Profile link <small>(optional: LinkedIn, Instagram…)</small><input data-r="url" value="${esc(a.url || '')}" placeholder="https://"></label><div class="f"><span>Profile photo <small>(optional, square works best)</small></span><div class="rec-img t-photo">${recImgHTML(a.image || '')}</div></div></div></div>`; }
+    if (kind === 'testimonials') { const open = !a.name;
+      return `<div class="rep-item rec-row tst-row${open ? ' open' : ''}" data-row><div class="rr-h" data-rec-toggle role="button" tabindex="0" aria-expanded="${open}"><button type="button" class="grip" data-tgrip aria-label="Drag to reorder" title="Drag to reorder">${IC.grip}</button><span class="rr-mini"${a.image ? ` style="background-image:url('${esc(imgURL(a.image))}')"` : ''}></span><span class="rr-ht"><b>${esc(a.name || 'New testimonial')}</b><small>${esc(a.role || '')}</small></span><span class="rr-acts"><button class="ib ico danger" type="button" data-del-row aria-label="Delete this testimonial" title="Delete">${IC.del}</button></span><svg class="rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="rr-b"><label class="f">Quote<textarea data-r="quote" rows="2" placeholder="What they said about working with you">${esc(a.quote || '')}</textarea></label><div class="ri-2"><label class="f">Name<input data-r="name" value="${esc(a.name || '')}" placeholder="Full name"></label><label class="f">Role &amp; company<input data-r="role" value="${esc(a.role || '')}" placeholder="CTO, Homyt"></label></div><label class="f">Profile link <small>(optional: LinkedIn, Instagram…)</small><input data-r="url" value="${esc(a.url || '')}" placeholder="https://"></label><div class="f"><span>Profile photo <small>(optional, square works best)</small></span><div class="rec-img t-photo">${recImgHTML(a.image || '')}</div></div></div></div>`; }
     if (kind === 'recognition') {
       const K = [['certificate', 'Certificate'], ['education', 'Degree / education'], ['award', 'Hackathon, award or fellowship'], ['leadership', 'Leadership & community']];
       const KL = { certificate: 'Certificate', education: 'Degree', award: 'Award', leadership: 'Leadership' };
@@ -1308,6 +1308,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
     }
     const eye = e.target.closest('[data-rec-eye]');
     if (eye) { const row = eye.closest('.rec-row'), inp = $('[data-r="hidden"]', row), off = !inp.value; inp.value = off ? '1' : ''; row.classList.toggle('is-off', off); eye.outerHTML = recEye(off); const h = $('.rr-h .badge-d', row); if (off && !h) $('.rr-acts', row).insertAdjacentHTML('beforebegin', '<span class="badge-d">Hidden</span>'); if (!off && h) h.remove(); setDirty(true); return; }
+    if (e.target.closest('[data-tgrip]')) return;
     const tg = e.target.closest('[data-rec-toggle]');
     if (tg) { const row = tg.closest('.rec-row'); const o = !row.classList.contains('open'); row.classList.toggle('open', o); tg.setAttribute('aria-expanded', String(o)); return; }
     const im = e.target.closest('[data-im]');
@@ -1377,6 +1378,48 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
   });
 
   /* resize + compress in the browser before upload */
+  /* testimonials: drag a card by its handle, same feel as the project list; arrow keys on the handle move it too */
+  let tdrag = null;
+  const tRows = (box) => $$(':scope > .tst-row', box);
+  function tPlace() {
+    if (!tdrag) return;
+    const d = tdrag, dy = d.y - d.y0 + (scrollY - d.s0);
+    d.row.style.transform = `translate3d(0,${dy}px,0) scale(1.015)`;
+    const mid = d.top0 + dy + d.h / 2; let to = d.from;
+    d.mids.forEach((m, k) => { if (k < d.from && mid < m) to = Math.min(to, k); if (k > d.from && mid > m) to = Math.max(to, k); });
+    if (to !== d.to) { d.to = to; d.rows.forEach((r, k) => { if (r === d.row) return; let sft = 0; if (d.from < to && k > d.from && k <= to) sft = -d.step; if (d.from > to && k >= to && k < d.from) sft = d.step; r.style.transform = sft ? `translate3d(0,${sft}px,0)` : ''; }); }
+  }
+  function tLoop() { if (!tdrag) return; const edge = 90, y = tdrag.y; if (y < edge) scrollBy(0, -Math.ceil((edge - y) / 6)); else if (y > innerHeight - edge - 40) scrollBy(0, Math.ceil((y - (innerHeight - edge - 40)) / 6)); tPlace(); tdrag.raf = requestAnimationFrame(tLoop); }
+  document.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest && e.target.closest('[data-tgrip]'); if (!g) return;
+    e.preventDefault();
+    const row = g.closest('.tst-row'), box = row.parentElement, rows = tRows(box), from = rows.indexOf(row);
+    rows.forEach((r) => { if (r.classList.contains('open') && r !== row) {} });
+    const b = row.getBoundingClientRect(), nx = rows[from + 1] || rows[from - 1];
+    tdrag = { row, box, rows, from, to: from, mids: rows.map((r) => { const q = r.getBoundingClientRect(); return q.top + q.height / 2; }), step: nx ? Math.abs(nx.getBoundingClientRect().top - b.top) : b.height + 12, h: b.height, top0: b.top, y0: e.clientY, y: e.clientY, s0: scrollY, id: e.pointerId };
+    rows.forEach((r) => { if (r !== row) r.classList.add('shift'); }); row.classList.add('dragging');
+    g.setPointerCapture(e.pointerId); tdrag.raf = requestAnimationFrame(tLoop);
+  });
+  document.addEventListener('pointermove', (e) => { if (tdrag && e.pointerId === tdrag.id) tdrag.y = e.clientY; });
+  const tEnd = (e) => {
+    if (!tdrag || e.pointerId !== tdrag.id) return;
+    cancelAnimationFrame(tdrag.raf);
+    const { row, box, rows, from, to } = tdrag; tdrag = null;
+    const clean = () => rows.forEach((r) => { r.classList.remove('shift', 'dragging'); r.style.transform = ''; r.style.transition = ''; });
+    if (to === from) { row.style.transition = 'transform .25s cubic-bezier(.2,.7,.2,1)'; row.style.transform = ''; setTimeout(clean, 260); return; }
+    clean();
+    const rest = rows.filter((r) => r !== row), ref = rest[to] || null;
+    box.insertBefore(row, ref); setDirty(true);
+  };
+  document.addEventListener('pointerup', tEnd); document.addEventListener('pointercancel', tEnd);
+  document.addEventListener('keydown', (e) => {
+    const g = e.target.closest && e.target.closest('[data-tgrip]'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault(); const row = g.closest('.tst-row');
+    if (e.key === 'ArrowUp' && row.previousElementSibling) row.parentNode.insertBefore(row, row.previousElementSibling);
+    else if (e.key === 'ArrowDown' && row.nextElementSibling) row.parentNode.insertBefore(row.nextElementSibling, row);
+    else return;
+    setDirty(true); g.focus();
+  });
   function processImage(file, maxW) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
