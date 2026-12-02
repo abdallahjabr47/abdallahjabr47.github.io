@@ -86,7 +86,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
   const CONTENT_PATH = 'data/content.json';
   let content = { text: {}, hidden: [] };
   let originalContent = '{}';
-  const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { o[k] = canon(v[k]); return o; }, {}) : v;
+  const canon = (v) => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => { if (v[k] !== '' && v[k] !== undefined) o[k] = canon(v[k]); return o; }, {}) : v;
   const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(JSON.parse(b)));
   const changed = () => !same(projects, original) || !same(experience, originalExp) || !same(site, originalSite) || !same(content, originalContent) || pending.size > 0;
   let dirty = false;
