@@ -2452,3 +2452,10 @@ html:has(.lightbox.open) .cursor-dot,html:has(.lightbox.open) .cursor-ring,html.
 .ds-font small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
 .ds-abc{display:block;margin-top:10px;font-family:var(--ff),system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--ink2);word-break:break-word}
 @media (max-width:560px){.ds-sws{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ds-sw{padding:6px 6px 10px;border-radius:14px}.ds-chip{border-radius:9px}.ds-sw b{font-size:12.5px}.ds-sw small{font-size:11px}.ds-aa{font-size:44px}.ds-font{gap:14px;padding:16px}}
+
+/* mobile menu: CV link (the nav CV button is hidden on small screens) */
+.nav-links .m-cv{display:none}
+@media (max-width:900px){
+  .nav-links .m-cv:not([hidden]){display:flex;align-items:center;justify-content:space-between;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 16px 16px;color:var(--ink);font-weight:600}
+  .nav-links .m-cv .arr{color:var(--accent,#4F86E6);font-size:17px}
+}
