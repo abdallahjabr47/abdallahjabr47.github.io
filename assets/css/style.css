@@ -2467,3 +2467,8 @@ html:has(.lightbox.open) .cursor-dot,html:has(.lightbox.open) .cursor-ring,html.
 .container{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
 main{padding-top:env(safe-area-inset-top,0px)}
 @media (max-width:900px){.nav-links{top:calc(76px + env(safe-area-inset-top,0px))}}
+
+/* iPhone Safari fills the status-bar strip with the top bar's colour only when that bar is solid; a see-through bar lets the page show above it */
+@media (max-width:900px){
+  .nav.scrolled,.menu-open .nav{background:rgb(var(--bgc));backdrop-filter:none;-webkit-backdrop-filter:none}
+}
