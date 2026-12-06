@@ -1088,9 +1088,9 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
       if (file.size > 20 * 1024 * 1024) { toast('That PDF is too large (max 20 MB)'); return; }
       const fr = new FileReader();
       fr.onload = () => {
-        /* keep the uploaded file's own name in the link, so anyone who saves or shares it gets that name; a fresh folder per upload keeps links from being cached */
+        /* keep the uploaded file's own name and put it at the site root (abdallahjabr.com/Name.pdf), so the link is short and anyone who saves or shares it gets that name */
         const safe = (file.name || 'CV.pdf').replace(/\.pdf$/i, '').normalize('NFKD').replace(/[^\w.-]+/g, '_').replace(/_+/g, '_').replace(/^[_.]+|[_.]+$/g, '').slice(0, 80) || 'CV';
-        const path = `assets/cv/${Date.now().toString(36)}/${safe}.pdf`;
+        const path = `${safe}.pdf`;
         pending.set(path, String(fr.result).split(',')[1]);
         previews.set(path, URL.createObjectURL(file));
         site.cv = path; site.cvName = file.name; site.cvUpdated = new Date().toISOString();
@@ -1631,7 +1631,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
         const tree = files.map((f, n) => ({ path: f.path, mode: '100644', type: 'blob', sha: blobs[n].sha }));
         /* a replaced or removed CV is deleted from the site too, so an old copy doesn't stay public at its link */
         const oldCv = (JSON.parse(originalSite || '{}') || {}).cv || '';
-        if (oldCv && oldCv !== site.cv && /^assets\/cv(-[^/]+|\/[a-z0-9]+\/[^/]+)\.pdf$/i.test(oldCv) && !used.has('"' + oldCv + '"')) {
+        if (oldCv && oldCv !== site.cv && (/^assets\/cv(-[^/]+|\/[a-z0-9]+\/[^/]+)\.pdf$/i.test(oldCv) || /^[\w.-]+\.pdf$/i.test(oldCv)) && !used.has('"' + oldCv + '"')) {
           const there = await gh(`${repoPath()}/contents/${oldCv}?ref=${baseCommit}`, { method: 'HEAD' }).then(() => true, () => false);
           if (there) tree.push({ path: oldCv, mode: '100644', type: 'blob', sha: null });
         }
