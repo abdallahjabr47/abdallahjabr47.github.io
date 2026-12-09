@@ -207,20 +207,27 @@
     const notes = $$('.pnote', proc);
     let cur = -1;
     const progress = () => { const r = proc.getBoundingClientRect(); const total = r.height - innerHeight; return total > 0 ? clamp(-r.top / total) : 0; };
+    const segs = notes.length + ($('#procApps', proc) ? 1 : 0); /* last stretch: the phone becomes a home screen of the apps I shipped */
+    const apps = $('#procApps', proc);
     onScroll(() => {
-      const p = progress() * notes.length;
-      const s = Math.min(notes.length - 1, Math.floor(p));
+      const p = progress() * segs;
+      const s = Math.min(segs - 1, Math.floor(p));
       notes.forEach((n, j) => { $('.pn-bar i', n).style.transform = `scaleX(${clamp(p - j)})`; });
       if (s !== cur) {
         cur = s;
+        if (s >= notes.length) { /* the screen closes into its own app icon */
+          const real = $('.v-real', phone), ic = $('.ap-app[data-slug="sip-cafe"] .ap-ic', phone), scr = $('.screen', phone);
+          if (real && ic && scr) { const a = scr.getBoundingClientRect(), b = ic.getBoundingClientRect(), k = a.width / scr.offsetWidth || 1; real.style.setProperty('--ox', ((b.left + b.width / 2 - a.left) / k) + 'px'); real.style.setProperty('--oy', ((b.top + b.height / 2 - a.top) / k - 0) + 'px'); }
+        }
         phone.dataset.stage = String(s);
         notes.forEach((n, j) => { n.classList.toggle('active', j === s); n.classList.toggle('done', j < s); n.setAttribute('aria-current', j === s ? 'step' : 'false'); });
+        if (apps) { const on = s >= notes.length; apps.inert = !on; proc.classList.toggle('is-shipped', on); }
       }
     });
     notes.forEach((n) => n.addEventListener('click', () => {
       const j = +n.dataset.step;
       const top = proc.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: top + (proc.offsetHeight - innerHeight) * ((j + 0.5) / notes.length), behavior: reduce ? 'auto' : 'smooth' });
+      scrollTo({ top: top + (proc.offsetHeight - innerHeight) * ((j + 0.5) / segs), behavior: reduce ? 'auto' : 'smooth' });
     }));
   }
 
@@ -490,8 +497,31 @@
   else fetch('data/experience.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then(renderExperience).catch((e) => console.error(e));
 
   /* =============== load data =============== */
+  /* =============== process, last stage: the apps I shipped, each opens its case study =============== */
+  function renderShipped(list) {
+    const box = $('#procApps'); if (!box) return;
+    const grid = $('.ap-grid', box), t = $('.ap-t', box), sub = $('.ap-s', box);
+    const apps = list;
+    const ST = { 'Live': 'live', 'Shipped': 'shipped', 'Personal': 'personal', 'Coming soon': 'soon' };
+    grid.innerHTML = apps.map((p, i) => {
+      const soon = p.status === 'Coming soon', name = p.title || p.slug;
+      const icon = p.icon ? `<img src="${esc(p.icon)}" alt="" loading="lazy" decoding="async">` : `<span class="hp-mono" style="--t:${esc((p.cover && p.cover.tint) || '#4F86E6')}">${esc(name.trim().charAt(0))}</span>`;
+      const attrs = soon ? 'role="button" tabindex="0" aria-disabled="true"' : `href="project.html#${encodeURIComponent(p.slug)}"`;
+      return `<a class="ap-app${soon ? ' is-soon' : ''}" ${attrs} data-i="${i}" data-slug="${esc(p.slug)}" style="--d:${i * 45}ms" aria-label="${esc(name)}${p.status ? ', ' + esc(p.status) : ''}"><span class="ap-ic">${icon}<i class="ap-dot st-${ST[p.status] || 'personal'}" aria-hidden="true"></i>${p.slug === 'portfolio-site' ? '<i class="ap-here" aria-hidden="true">You’re here</i>' : ''}</span><span class="ap-nm">${esc(name)}</span></a>`;
+    }).join('');
+    const def = () => { box.classList.remove('peek', 'here'); t.textContent = 'Shipped'; sub.textContent = `${apps.length} projects · tap one to open it`; };
+    const peek = (a) => { const p = apps[+a.dataset.i]; if (!p) return; box.classList.add('peek'); t.textContent = p.title || p.slug; sub.textContent = p.slug === 'portfolio-site' ? 'You’re here · see how it was built →' : `${(p.category || '').split('·')[0].trim()}${p.status ? ' · ' + p.status : ''}${p.status === 'Coming soon' ? '' : ' · open →'}`; box.classList.toggle('here', p.slug === 'portfolio-site'); };
+    def();
+    let leave;
+    box.addEventListener('pointerover', (e) => { const a = e.target.closest('.ap-app'); if (a) { clearTimeout(leave); peek(a); } });
+    box.addEventListener('pointerleave', () => { leave = setTimeout(def, 250); });
+    box.addEventListener('focusin', (e) => { const a = e.target.closest('.ap-app'); if (a) peek(a); });
+    box.addEventListener('click', (e) => { const a = e.target.closest('.ap-app.is-soon'); if (!a) return; e.preventDefault(); peek(a); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); });
+    box.addEventListener('keydown', (e) => { const a = e.target.closest('.ap-app.is-soon'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); a.click(); } });
+  }
+
   loadProjects()
-    .then((list) => { renderProjects(list); buildGallery(list); renderIndex(list); })
+    .then((list) => { renderProjects(list); buildGallery(list); renderIndex(list); renderShipped(list); })
     .catch((err) => {
       console.error(err);
       buildGallery([]);

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Alexandria:wght@400..600&family=Cairo:wght@700..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261209001604">
+<link rel="stylesheet" href="assets/css/style.css?v=20261209193537">
 <script>(function(){var t,on;try{t=localStorage.getItem('theme');on=localStorage.getItem('light-on')==='1'}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}if(!on)t='dark';var d=document.documentElement;d.dataset.theme=t;d.classList.add('js');if(on)d.classList.add('light-on')})()</script>
 </head>
 <body>
@@ -168,29 +168,30 @@
       <div class="proc-col l"><button class="pnote l active" type="button" data-step="0" style="--ac:#7FA6E8"><span class="pn-top"><span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke-dasharray="3 2.6"/><path d="M7.5 8h6M7.5 12h9M7.5 16h4"/></svg></span><span class="k">01 · WIREFRAME</span></span><span class="t">Structure before style</span><span class="d">What the user needs, in the order they need it — before any colour.</span><span class="pn-bar" aria-hidden="true"><i></i></span></button><button class="pnote l" type="button" data-step="1" style="--ac:#E47AA0"><span class="pn-top"><span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><span class="k">02 · LAYOUT</span></span><span class="t">Grid &amp; spacing</span><span class="d">A 4-column grid and an 8pt scale give every screen rhythm and alignment.</span><span class="pn-bar" aria-hidden="true"><i></i></span></button></div>
       <div class="proc-phone">
         <span class="proc-glow" aria-hidden="true"></span>
-        <div class="phone" data-stage="0" role="img" aria-label="A streaming app screen being built from wireframe to final product">
+        <div class="phone" data-stage="0" role="group" aria-label="The SIP Café home screen being built from wireframe to final design, then closing into a home screen of the apps I have shipped">
           <div class="screen">
             <div class="sbar"><span>9:41</span><span class="island"></span><span>●●●</span></div>
-            <div class="layer wire">
-              <div class="b" style="height:22px;width:58%"></div>
-              <div class="b x" style="height:170px"></div>
-              <div class="b" style="height:16px;width:42%"></div>
-              <div style="display:flex;gap:9px"><div class="b x" style="flex:1;height:96px"></div><div class="b x" style="flex:1;height:96px"></div><div class="b x" style="flex:1;height:96px"></div></div>
-              <div class="b" style="height:46px"></div>
+            <div class="layer wire wr-sip">
+              <div class="wr-head"><div class="b" style="width:18px;height:12px;border-radius:4px"></div><span style="flex:1"></span><div class="b" style="width:44px;height:24px;border-radius:8px"></div><span style="flex:1"></span><div class="b" style="width:20px;height:18px;border-radius:5px"></div></div>
+              <div class="b" style="height:16px;width:56%"></div>
+              <div class="wr-chips"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+              <div class="wr-prods"><div class="wr-prod"><div class="b x"></div><i class="b"></i></div><div class="wr-prod"><div class="b x"></div><i class="b"></i></div><div class="wr-prod"><div class="b x"></div><i class="b"></i></div><div class="wr-prod"><div class="b x"></div><i class="b"></i></div></div>
             </div>
             <div class="gridov"><i></i><i></i><i></i><i></i></div>
             <span class="redline" style="top:108px;right:8px">24</span>
             <span class="redline" style="top:300px;left:6px">16</span>
             <span class="redline" style="top:420px;right:8px">8</span>
-            <div class="layer visual">
-              <div class="v-head"><span><small>Good evening</small><b>Continue watching</b></span><span class="av"></span></div>
-              <div class="v-chips"><span class="on">Series</span><span>Movies</span><span>New</span></div>
-              <div class="v-hero"><small>SERIES · S1 E4</small><b>The Last Signal</b><div class="pg"><i></i></div></div>
-              <div class="v-row"><i style="background:linear-gradient(170deg,#1D6F6A,#0F2F3A)"></i><i style="background:linear-gradient(170deg,#8C5A1E,#3A230F)"></i><i style="background:linear-gradient(170deg,#3B4FB8,#1A2050)"></i></div>
-              <div class="v-btn">▶&nbsp; Resume episode</div>
+            <div class="layer visual v-real"><img src="assets/uploads/sip-cafe/04-home.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="layer apps" id="procApps" inert>
+              <div class="ap-widget"><b class="ap-t">Shipped</b><small class="ap-s">Apps I worked on · tap one to open it</small></div>
+              <div class="ap-grid"></div>
+              <div class="ap-foot">
+                <p class="ap-note">Not all of these are on the app stores: some are client builds, personal projects or still coming.</p>
+                <ul class="ap-legend" aria-label="Status"><li><i class="ap-dot st-live"></i>Live</li><li><i class="ap-dot st-shipped"></i>Shipped</li><li><i class="ap-dot st-personal"></i>Personal</li><li><i class="ap-dot st-soon"></i>Soon</li></ul>
+                <a class="ap-all" href="work.html">See all work <span aria-hidden="true">→</span></a>
+              </div>
             </div>
-            <div class="toast"><span class="ok">✓</span><span><b>Episode 5 is ready</b><small>Added to your list</small></span></div>
-            <div class="v-tabs layer visual" style="inset:auto 0 0;padding:0"><span class="ind"></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4Z"/></svg><small>Home</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><small>Search</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><small>Downloads</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><small>Profile</small></span></div>
+            <div class="toast"><span class="ok">✓</span><span><b>Version 1.0 is live</b><small>First feedback is coming in</small></span></div>
           </div>
         </div>
       </div>
@@ -374,12 +375,12 @@
   </div>
 </footer>
 
-<script src="assets/js/content.js?v=20261209001604"></script>
-<script src="assets/js/config.js?v=20261209001604"></script>
-<script src="assets/js/icons.js?v=20261209001604"></script>
-<script src="assets/js/scenes.js?v=20261209001604"></script>
-<script src="assets/js/core.js?v=20261209001604"></script>
-<script src="assets/js/fx.js?v=20261209001604" defer></script>
-<script src="assets/js/home.js?v=20261209001604"></script>
+<script src="assets/js/content.js?v=20261209193537"></script>
+<script src="assets/js/config.js?v=20261209193537"></script>
+<script src="assets/js/icons.js?v=20261209193537"></script>
+<script src="assets/js/scenes.js?v=20261209193537"></script>
+<script src="assets/js/core.js?v=20261209193537"></script>
+<script src="assets/js/fx.js?v=20261209193537" defer></script>
+<script src="assets/js/home.js?v=20261209193537"></script>
 </body>
 </html>
