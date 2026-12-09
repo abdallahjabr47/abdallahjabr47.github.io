@@ -345,10 +345,21 @@
     const draft = previewDraft();
     if (draft) return /project\.html/.test(location.pathname) ? draft.projects : draft.projects.filter((p) => p.published !== false);
     const path = (window.SITE_CONFIG && window.SITE_CONFIG.dataPath) || 'data/projects.json';
-    const res = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('Could not load ' + path);
-    const list = await res.json();
+    /* moving between pages: reuse this visit's copy at once (fresh for 2 minutes) and refresh it quietly, so pages and logos appear without waiting */
+    const KEY = 'pj:' + path; let cached = null;
+    try { const c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 120000) cached = c.d; } catch (e) {}
+    const fresh = fetch(path + '?v=' + Date.now(), { cache: 'no-store' }).then((res) => { if (!res.ok) throw new Error('Could not load ' + path); return res.json(); })
+      .then((list) => { try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: list })); } catch (e) {} warmIcons(list); return list; });
+    const list = cached || await fresh;
+    if (cached) fresh.catch(() => {});
     return list.filter((p) => p.published !== false);
+  }
+  /* load every project logo into the browser cache once, so it shows instantly wherever it appears next */
+  let warmed = false;
+  function warmIcons(list) {
+    if (warmed) return; warmed = true;
+    const run = () => list.forEach((p) => { if (p.icon) { const i = new Image(); i.decoding = 'async'; i.src = p.icon; } });
+    (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(run);
   }
 
   /* ---------- profile: photos + links from data/site.json (editable in admin → Profile) ---------- */
@@ -406,9 +417,21 @@
     function go(href) {
       try { sessionStorage.setItem('pv', '1'); } catch (err) {}
       html.classList.add('pv-leave');
-      setTimeout(() => { location.href = href; }, reduce ? 0 : 360);
+      setTimeout(() => { location.href = href; }, reduce ? 0 : 180);
     }
     window.SiteGo = go;
+    /* fetch the next page while the pointer is on its link, so the click opens it straight away */
+    const seen = new Set();
+    const pre = (e) => {
+      const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || norm(u.pathname) === norm(location.pathname)) return;
+      const k = u.pathname; if (seen.has(k)) return; seen.add(k);
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.pathname; document.head.appendChild(l);
+    };
+    document.addEventListener('pointerover', pre, { passive: true });
+    document.addEventListener('touchstart', pre, { passive: true });
+    document.addEventListener('focusin', pre);
     addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('pv-leave', 'pv-enter', 'pv-go'); });
   })();
 
