@@ -1086,6 +1086,7 @@ html.intro-on .hero .avail{opacity:0}
 .sk-card:nth-child(2),.edu-card:nth-child(2){--ac:#5FB894}
 .sk-card:nth-child(3),.edu-card:nth-child(3){--ac:#D8A960}
 .sk-card:nth-child(4),.edu-card:nth-child(4){--ac:#A497DB}
+.sk-card:nth-child(5){--ac:#4F86E6}
 .sk-card{position:relative;overflow:hidden;min-height:0;padding:24px;border-radius:22px;gap:14px;transition:transform .4s var(--ease),border-color .4s}
 .sk-card::before,.edu-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--ac),transparent 85%);opacity:.7}
 .sk-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 40%,transparent)}
