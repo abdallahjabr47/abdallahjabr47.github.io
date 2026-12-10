@@ -230,7 +230,7 @@
       add('system', 'Design system', `
         <span class="k" data-reveal>%N% · DESIGN SYSTEM</span>
         <h2 class="h-md" data-split>The <em class="serif">building blocks</em></h2>
-        <div class="ds" data-reveal>
+        <div class="dsys" data-reveal>
           ${dsC.length ? `<div class="ds-block"><div class="ds-lab">Colours</div><div class="ds-sws">${dsC.map((c, i) => `<button type="button" class="ds-sw" data-copy="${esc(c.hex.trim().toUpperCase())}" data-cursor="Copy" style="--c:${esc(c.hex.trim())};--d:${i * 50}ms" aria-label="Copy ${esc(c.name || 'colour')} ${esc(c.hex.trim().toUpperCase())}"><span class="ds-chip"></span><b>${esc(c.name || '')}</b><small>${esc(c.hex.trim().toUpperCase())}</small></button>`).join('')}</div></div>` : ''}
           ${dsF.length ? `<div class="ds-block"><div class="ds-lab">Typography</div><div class="ds-fonts">${dsF.map((f) => `<div class="ds-font glass" style="--ff:'${esc(f.name.trim().replace(/'/g, ''))}'"><span class="ds-aa">Aa</span><div><b>${esc(f.name.trim())}</b>${f.role ? `<small>${esc(f.role)}</small>` : ''}<span class="ds-abc">ABCDEFGHIJKLM abcdefghijklm 0123456789</span></div></div>`).join('')}</div></div>` : ''}
         </div>`);
