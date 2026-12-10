@@ -17,7 +17,7 @@
       "Own the Jira backlog, writing user stories and acceptance criteria that turn business goals into design and engineering tasks, and lead Agile/Scrum ceremonies (sprint planning, stand-ups, reviews, retrospectives).",
       "Design user flows, information architecture, wireframes, and high-fidelity prototypes in Figma, and maintain the shared design system (components, typography, color, accessibility standards).",
       "Trained and supervised two designers, guiding their work to keep design quality and consistency across the products.",
-      "Use AI tools (Figma AI, Figma Make, ChatGPT, Claude, Manus) to explore design ideas, prototype, write content, and synthesize research faster."
+      "Use AI tools (Figma AI, Figma Make, ChatGPT, Claude, Manus) to explore design ideas, prototype, write content, and synthesize research faster, and connect Claude to Jira and Confluence through MCP to track sprints and keep tickets and documentation up to date."
     ]
   },
   {
@@ -31,7 +31,7 @@
     "summary": "Led the full redesign, revamp and rebuild of the Foras.ps platform, from requirements to sign-off.",
     "highlights": [
       "Led the full redesign and rebuild of the Foras.ps platform from requirements to sign-off, presenting decisions to stakeholders and iterating on feedback and usability testing.",
-      "Ran user research and competitor analysis and turned the findings into a new sitemap and information architecture.",
+      "Conducted user research and competitor analysis, turning findings into a new sitemap and information architecture.",
       "Built the Foras design system from scratch (components, styles, guidelines), giving the team one reusable foundation for every new page."
     ]
   },
@@ -45,8 +45,8 @@
     "type": "Full-time",
     "summary": "Turned requests from departments and branches across the bank into internal software tools — where my engineering mindset comes from.",
     "highlights": [
-      "Delivered forms, system modifications, and process improvements for departments and branches across the bank.",
-      "Gathered requirements directly from internal teams and turned them into internal software tools, maintaining them in daily operations.",
+      "Delivered forms, system modifications, and process improvements across departments and branches.",
+      "Gathered requirements from internal teams and built internal software tools, maintaining them in daily operations.",
       "Improved system efficiency and documentation, making tools easier to use, support, and hand over."
     ]
   },
