@@ -2099,15 +2099,15 @@
     "type": "web",
     "live": true,
     "status": "Live",
-    "published": false,
-    "summary": "Design and product consulting for شوف حظّك (Shoof Hazzak), a quiz game for evenings with family and friends: two teams, categories they choose, cards with hidden difficulty, bets and steals. The work was done with AI and Claude.",
+    "published": true,
+    "summary": "Product, design and AI-assisted development for شوف حظّك (Shoof Hazzak), a quiz game for evenings with family and friends: two teams, categories they choose, cards with hidden difficulty, bets and steals. I worked with AI, Claude and Claude Code, from the game flow to working screens.",
     "cover": {
       "image": "",
       "ghost": "شوف حظّك",
       "tint": "#7C3AED"
     },
     "company": "Consulting project",
-    "role": "Design & product consultant",
+    "role": "Product, design & AI-assisted development",
     "team": "",
     "timeline": "1 month",
     "overview": "Shoof Hazzak is a browser game made for get-togethers. Players split into two teams, pick their categories, choose a card and bet before they see the question, then answer or try to steal the other team’s question. It runs on any screen, from a TV to a laptop, with no download. I consulted on the design and the product, from the game flow and the landing page to the visual direction, working with AI and Claude to move from ideas to working screens quickly.",
