@@ -99,13 +99,15 @@
       raf = requestAnimationFrame(step);
     };
     const go = () => { if (!raf && !user && inView && !reduce) raf = requestAnimationFrame(step); };
-    const takeOver = () => { if (user) return; user = true; stop(); box.classList.add('lp-user'); };
+    const foot = box.parentElement && $('.lp-foot', box.parentElement), playB = foot && $('[data-lp-play]', foot);
+    const setUser = (on) => { box.classList.toggle('lp-user', on); if (foot) foot.classList.toggle('lp-user', on); if (playB) playB.tabIndex = on ? 0 : -1; };
+    const takeOver = () => { if (user) return; user = true; stop(); setUser(true); };
     $$('.lp-view', box).forEach((v) => ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => v.addEventListener(ev, takeOver, { passive: true })));
-    $('[data-lp-play]', box).addEventListener('click', () => { const v = view(); user = false; dir = 1; box.classList.remove('lp-user'); if (v) v.scrollTo({ top: 0, behavior: 'smooth' }); pauseUntil = performance.now() + 900; go(); });
+    if (playB) playB.addEventListener('click', () => { const v = view(); user = false; dir = 1; setUser(false); if (v) v.scrollTo({ top: 0, behavior: 'smooth' }); pauseUntil = performance.now() + 900; go(); });
     tabs.forEach((b) => b.addEventListener('click', () => {
       if (box.dataset.dev === b.dataset.lp) return;
       tabs.forEach((x) => x.classList.toggle('on', x === b)); place();
-      box.dataset.dev = b.dataset.lp; dir = 1; user = false; box.classList.remove('lp-user');
+      box.dataset.dev = b.dataset.lp; dir = 1; user = false; setUser(false);
       const v = view(); if (v) v.scrollTop = 0; pauseUntil = performance.now() + 900; stop(); go();
     }));
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) { pauseUntil = Math.max(pauseUntil, performance.now() + 700); go(); } else stop(); }, { threshold: .45 }).observe(box);
@@ -198,9 +200,8 @@
         <div class="lp" data-lp-box data-reveal data-dev="${lpDesk ? 'desktop' : 'mobile'}">
           ${lpDesk ? `<div class="lp-desk" data-lp-pane="desktop"><div class="lp-bar"><i></i><i></i><i></i><span>${esc(p.title || '')}</span></div><div class="lp-view" tabindex="0" aria-label="Desktop page, scrollable"><img src="${esc(lpDesk)}" alt="${esc(p.title || '')} on desktop" loading="lazy"></div></div>` : ''}
           ${lpPhone ? `<div class="lp-phone" data-lp-pane="mobile"><div class="lp-view" tabindex="0" aria-label="Phone page, scrollable"><img src="${esc(lpPhone)}" alt="${esc(p.title || '')} on a phone" loading="lazy"></div></div>` : ''}
-          <button type="button" class="lp-play" data-lp-play aria-label="Play the scroll again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Replay</span></button>
         </div>
-        <p class="lp-hint muted" data-reveal>Scroll inside the screen to explore it yourself.</p>`);
+        <div class="lp-foot" data-reveal><p class="lp-hint muted">Scroll inside the screen to explore it yourself.</p><button type="button" class="lp-play" data-lp-play aria-label="Play the scroll again" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Replay</span></button></div>`);
     }
     if (has(p.process)) {
       if (Array.isArray(p.demo) && p.demo.length && has(p.screens)) {

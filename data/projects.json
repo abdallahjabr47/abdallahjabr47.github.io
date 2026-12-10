@@ -2183,7 +2183,25 @@
       "assets/uploads/shoof-hazzak/10-faq.webp"
     ],
     "webScreens": [
-      "assets/uploads/shoof-hazzak/web-01-home.webp"
+      "assets/uploads/shoof-hazzak/web-01-home.webp",
+      "assets/uploads/shoof-hazzak/game/01-setup.webp",
+      "assets/uploads/shoof-hazzak/game/02-categories.webp",
+      "assets/uploads/shoof-hazzak/game/03-free-game.webp",
+      "assets/uploads/shoof-hazzak/game/04-draw.webp",
+      "assets/uploads/shoof-hazzak/game/05-board.webp",
+      "assets/uploads/shoof-hazzak/game/06-bet.webp",
+      "assets/uploads/shoof-hazzak/game/07-question.webp",
+      "assets/uploads/shoof-hazzak/game/08-steal.webp",
+      "assets/uploads/shoof-hazzak/game/09-answer.webp",
+      "assets/uploads/shoof-hazzak/game/10-scored.webp",
+      "assets/uploads/shoof-hazzak/game/11-bomb.webp",
+      "assets/uploads/shoof-hazzak/game/12-two-answers.webp",
+      "assets/uploads/shoof-hazzak/game/13-nobody.webp",
+      "assets/uploads/shoof-hazzak/game/14-charades.webp",
+      "assets/uploads/shoof-hazzak/game/15-charades-result.webp",
+      "assets/uploads/shoof-hazzak/game/16-winner.webp",
+      "assets/uploads/shoof-hazzak/game/17-buy.webp",
+      "assets/uploads/shoof-hazzak/game/18-guide.webp"
     ],
     "tabletScreens": [],
     "featured": false,
