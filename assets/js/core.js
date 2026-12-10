@@ -412,10 +412,24 @@
       if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname)) return;
       if (norm(u.pathname) === norm(location.pathname)) return;
       e.preventDefault();
-      go(u.href);
+      go(u.href, a);
     });
-    function go(href) {
+    /* browsers that morph between pages (Chrome, Edge, Safari 18.2+): the project's icon and name glide from the card into the case study header */
+    const VT = 'CSSViewTransitionRule' in window && !reduce;
+    if (VT) html.classList.add('vt');
+    function go(href, src) {
       try { sessionStorage.setItem('pv', '1'); } catch (err) {}
+      if (VT) {
+        const box = src && src.closest && src.closest('.pcard, .ap-app, .wk-card, .pr-card, [data-vt]');
+        if (box && /project\.html/.test(href)) {
+          const ic = box.querySelector('.app-icon, .ap-ic, .wk-ic, [data-vt-icon]'), tt = box.querySelector('h3, .ap-nm, [data-vt-title]');
+          if (ic) ic.style.viewTransitionName = 'pj-icon';
+          if (tt) tt.style.viewTransitionName = 'pj-title';
+          try { sessionStorage.setItem('vt-pj', '1'); } catch (err) {}
+          addEventListener('pageshow', () => { if (ic) ic.style.viewTransitionName = ''; if (tt) tt.style.viewTransitionName = ''; }, { once: true });
+        }
+        location.href = href; return;
+      }
       html.classList.add('pv-leave');
       setTimeout(() => { location.href = href; }, reduce ? 0 : 180);
     }

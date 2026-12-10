@@ -437,3 +437,14 @@ document.addEventListener('click', (e) => {
   const done = () => { sm.textContent = 'Copied'; b.classList.add('copied'); clearTimeout(b._t); b._t = setTimeout(() => { sm.textContent = hex; b.classList.remove('copied'); }, 1200); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex).then(done, done); else done();
 });
+
+/* arriving from a project card: name the header icon and title so the browser morphs them from the card */
+addEventListener('pagereveal', (e) => {
+  let from = false; try { from = sessionStorage.getItem('vt-pj') === '1'; sessionStorage.removeItem('vt-pj'); } catch (er) {}
+  if (!e.viewTransition || !from) return;
+  const ic = document.querySelector('.cs-icon'), tt = document.querySelector('.cs-idt-h'), id = document.querySelector('.cs-id');
+  if (!ic || !tt) return;
+  if (id) { id.style.transition = 'none'; id.classList.add('in'); }
+  ic.style.viewTransitionName = 'pj-icon'; tt.style.viewTransitionName = 'pj-title';
+  e.viewTransition.finished.finally(() => { ic.style.viewTransitionName = ''; tt.style.viewTransitionName = ''; if (id) id.style.transition = ''; });
+});
