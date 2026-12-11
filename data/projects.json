@@ -142,7 +142,13 @@
     },
     "tabletScreens": [],
     "cardDevice": "auto",
-    "featuredRank": 1
+    "featuredRank": 1,
+    "dsFonts": [
+      {
+        "name": "DM Sans",
+        "role": "Headings, body & UI"
+      }
+    ]
   },
   {
     "slug": "foras",
@@ -368,6 +374,12 @@
         "name": "Muted",
         "hex": "#999999"
       }
+    ],
+    "dsFonts": [
+      {
+        "name": "Tajawal",
+        "role": "Arabic & English, headings, body & UI"
+      }
     ]
   },
   {
@@ -434,7 +446,13 @@
     },
     "tabletScreens": [],
     "cardDevice": "auto",
-    "featuredRank": 3
+    "featuredRank": 3,
+    "dsFonts": [
+      {
+        "name": "Poppins",
+        "role": "Headings, body & UI"
+      }
+    ]
   },
   {
     "slug": "sip-cafe",
@@ -717,6 +735,12 @@
         "name": "Border",
         "hex": "#C5C5C5"
       }
+    ],
+    "dsFonts": [
+      {
+        "name": "Plus Jakarta Sans",
+        "role": "Headings, body & UI"
+      }
     ]
   },
   {
@@ -942,6 +966,12 @@
       {
         "name": "Muted",
         "hex": "#444444"
+      }
+    ],
+    "dsFonts": [
+      {
+        "name": "Roboto",
+        "role": "Headings, body & UI"
       }
     ]
   },
@@ -1203,6 +1233,12 @@
       {
         "name": "Muted",
         "hex": "#969696"
+      }
+    ],
+    "dsFonts": [
+      {
+        "name": "Montserrat",
+        "role": "Headings, body & UI"
       }
     ]
   },
@@ -1524,6 +1560,12 @@
         "name": "Muted",
         "hex": "#878789"
       }
+    ],
+    "dsFonts": [
+      {
+        "name": "Montserrat",
+        "role": "Headings, body & UI"
+      }
     ]
   },
   {
@@ -1830,6 +1872,16 @@
         "name": "Text",
         "hex": "#030303"
       }
+    ],
+    "dsFonts": [
+      {
+        "name": "Merriweather",
+        "role": "Headings"
+      },
+      {
+        "name": "Inter",
+        "role": "Body & UI"
+      }
     ]
   },
   {
@@ -2089,6 +2141,12 @@
         "name": "Text",
         "hex": "#FFFFFF"
       }
+    ],
+    "dsFonts": [
+      {
+        "name": "Lato",
+        "role": "Headings, body & UI"
+      }
     ]
   },
   {
@@ -2328,6 +2386,12 @@
       {
         "name": "Text",
         "hex": "#FFFFFF"
+      }
+    ],
+    "dsFonts": [
+      {
+        "name": "Cairo",
+        "role": "Arabic headings, body & UI"
       }
     ]
   },
@@ -2610,6 +2674,12 @@
       {
         "name": "White",
         "hex": "#FFFFFF"
+      }
+    ],
+    "dsFonts": [
+      {
+        "name": "Inter",
+        "role": "Headings, body & UI"
       }
     ]
   }
