@@ -10,11 +10,13 @@
     "summary": "Single product decision-maker for two mobile apps and one website serving 3M+ registered users — Redz and Momyt Meet.",
     "highlights": [
       "Lead product and design for two mobile apps and a website serving 3M+ registered users: Redz, a series-based video content app, and Momyt Meet, a meetups and friend-finding app, as the sole product decision-maker.",
-      "Own product strategy and the roadmap end-to-end, from discovery and requirements through design, validation, launch, and post-launch iteration.",
+      "Own product strategy and the roadmap end-to-end, from discovery and requirements through design, validation, launch, and post-launch iteration, planning releases and delivery milestones with the team.",
       "Shipped Redz core features from concept to release: Series (solo and collaborative videos), Anonymous, an in-app Wallet, and the Verification and Premium subscriptions.",
       "Defined and launched Momyt Meet's end-to-end meetup flow (create, invite, join, coordinate activities) and the Find feature, which connects users with people nearby or in a chosen location.",
       "Drive discovery with usability tests, A/B tests, user feedback, and analytics data, and turn validated findings into prioritized backlog items and product iterations.",
-      "Own the Jira backlog, writing user stories and acceptance criteria that turn business goals into design and engineering tasks, and lead Agile/Scrum ceremonies (sprint planning, stand-ups, reviews, retrospectives).",
+      "Own backlog management in Jira, turning business goals into user stories and acceptance criteria.",
+      "Facilitate the team's Agile/Scrum ceremonies (sprint planning, daily stand-ups, sprint reviews, retrospectives), track sprint progress and performance in Jira, remove blockers, and improve the team's process from sprint to sprint.",
+      "Report progress, risks, and release plans to owners and stakeholders, keeping priorities aligned.",
       "Design user flows, information architecture, wireframes, and high-fidelity prototypes in Figma, and maintain the shared design system (components, typography, color, accessibility standards).",
       "Trained and supervised two designers, guiding their work to keep design quality and consistency across the products.",
       "Use AI tools (Figma AI, Figma Make, ChatGPT, Claude, Manus) to explore design ideas, prototype, write content, and synthesize research faster, and connect Claude to Jira and Confluence through MCP to track sprints and keep tickets and documentation up to date."
