@@ -97,7 +97,7 @@
     const keep = Array.from(el.childNodes).filter(KEEP).map((n) => n.cloneNode(true));
     if (el.tagName === 'B' && el.closest('.stat')) {
       const m = String(value).trim().match(/^(\d+(?:\.\d+)?)(.*)$/);
-      el.innerHTML = m ? `<span data-count="${m[1]}">0</span>${esc(m[2]).replace(/\+$/, '<sup>+</sup>')}` : esc(value);
+      el.innerHTML = m ? `<span data-count="${m[1]}">${m[1]}</span>${esc(m[2]).replace(/\+$/, '<sup>+</sup>')}` : esc(value);
       return;
     }
     const brClass = (el.querySelector('br') || {}).className || '';

@@ -75,6 +75,8 @@
 
   function scan(root = document) {
     $$('[data-split]', root).forEach((el) => { splitText(el); io.observe(el); });
+    // Real numbers stay in the HTML for previews and no-JS visitors; reset to 0 here only to animate.
+    if (!reduce) $$('[data-count]', root).forEach((el) => { if (!el.dataset.counted) { el.dataset.counted = '1'; el.textContent = '0'; } });
     $$('[data-reveal], [data-count]', root).forEach((el) => io.observe(el));
     $$('[data-loop]', root).forEach((track) => {
       if (track.dataset.looped) return;
