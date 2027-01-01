@@ -122,7 +122,7 @@ if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw
       d.addEventListener('click', onClick); d.addEventListener('cancel', onCancel);
     });
   }
-  const show = (id) => { ['v-login', 'v-list', 'v-edit'].forEach((v) => $('#' + v).classList.toggle('hidden', v !== id)); $('#nav').hidden = id === 'v-login'; };
+  const show = (id) => { ['v-login', 'v-list', 'v-edit', 'v-visitors'].forEach((v) => { const el = $('#' + v); if (el) el.classList.toggle('hidden', v !== id); }); const vb = $('#visitorsBtn'); if (vb) { vb.classList.remove('on'); vb.setAttribute('aria-pressed', 'false'); } $('#nav').hidden = id === 'v-login'; };
   const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9؀-ۿ]+/g, '-').replace(/^-+|-+$/g, '') || 'project-' + Date.now().toString(36);
   const imgURL = (path) => previews.get(path) || path;
   const b64FromUtf8 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach((b) => { bin += String.fromCharCode(b); }); return btoa(bin); };

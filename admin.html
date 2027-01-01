@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1oNy6HyieyTVHmOH/fcIyyAEPQOOlY8JxHDR8w1dcWk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1oNy6HyieyTVHmOH/fcIyyAEPQOOlY8JxHDR8w1dcWk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://abdallahjabr.goatcounter.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Alexandria:wght@400..600&family=Cairo:wght@700..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261211215623">
+<link rel="stylesheet" href="assets/css/style.css?v=20270101141519">
 <script>(function(){var t,on;try{t=localStorage.getItem('theme');on=localStorage.getItem('light-on')==='1'}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}if(!on)t='dark';var d=document.documentElement;d.dataset.theme=t;d.classList.add('js');if(on)d.classList.add('light-on')})()</script>
 <style>
 .masked{-webkit-text-security:disc;font-family:monospace}
@@ -1056,6 +1056,32 @@ textarea.ta-long{height:150px!important}
 .tst-row .grip{flex:none;width:30px;height:40px;margin:0 -4px 0 -4px;display:grid;place-items:center;border:0;background:none;border-radius:10px;color:var(--dim);cursor:grab;touch-action:none}.tst-row .grip:hover{color:var(--ink);background:rgb(var(--fg) / .05)}.tst-row .grip svg{width:18px;height:18px}.tst-row.dragging .grip{cursor:grabbing}.tst-row.shift{transition:transform .28s cubic-bezier(.2,.7,.2,1)}.tst-row.dragging{position:relative;z-index:5;background:linear-gradient(rgb(var(--fg) / .05),rgb(var(--fg) / .05)),var(--bg)!important;box-shadow:0 24px 50px rgb(0 0 0 / .5);will-change:transform}
 .tst-row .rr-mini{width:38px;height:38px;border-radius:50%}.tst-row .rr-acts .ib.ico:not(.danger) svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ds-hex{display:flex;align-items:center;gap:8px}.ds-hex input[type=color]{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line2);border-radius:10px;background:none;cursor:pointer}.ds-hex input[type=color]::-webkit-color-swatch-wrapper{padding:3px}.ds-hex input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}.ds-hex [data-r=hex]{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+
+/* visitors */
+.vz-btn{gap:7px}.vz-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.vz-btn.on{background:rgb(var(--fg) / .1);color:var(--ink)}
+.vz-intro{max-width:680px;margin:-6px 0 22px}
+.vz-card{padding:22px;margin-bottom:18px}.vz-card h2{font-size:18px;margin:0 0 6px}.vz-card>.muted{margin:0 0 14px;max-width:640px}
+.vz-steps{margin:8px 0 16px;padding-left:20px;display:grid;gap:6px;color:var(--dim)}.vz-steps b{color:var(--ink)}.vz-steps a{color:var(--blue,#5B8CFF)}
+.vz-row{display:flex;gap:10px}.vz-row input{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:rgb(var(--fg) / .04);color:var(--ink);font:inherit}.vz-row .btn{flex:none;height:42px}
+.vz-msg{min-height:1.2em;margin:8px 0 0;font-size:13px;color:var(--red)}
+.vz-links{display:grid;gap:10px;margin-top:6px}
+.vz-link{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgb(var(--fg) / .02)}
+.vz-lt{min-width:0}.vz-lt b{display:block;font-size:15px}.vz-lt code{display:block;margin:3px 0 6px;font-size:12.5px;color:var(--dim);word-break:break-all}.vz-lt p{margin:0;font-size:13.5px;color:var(--dim)}
+.vz-la{display:flex;gap:6px;align-items:center;flex:none}.vz-x{width:32px;height:32px;border-radius:9px;border:0;background:none;color:var(--dim);cursor:pointer}.vz-x:hover{background:rgb(var(--fg) / .06);color:var(--ink)}
+.vz-ok{color:#3ecf8e}.vz-dim{color:var(--dim)}p.vz-dim{margin:4px 0 0;font-size:14px}
+.vz-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.vz-stat{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgb(var(--fg) / .03)}.vz-stat b{display:block;font-size:26px;line-height:1.1}.vz-stat span{font-size:12.5px;color:var(--dim)}
+.vz-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.vz-h h2{margin:0}
+.vz-visits{display:grid}.vz-visit{padding:14px 0;border-top:1px solid var(--line)}.vz-visit:first-child{border-top:0}
+.vz-vh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vz-vh b{font-size:14.5px}
+.vz-src,.vz-tag{font-size:12px;padding:3px 9px;border-radius:99px;background:rgb(var(--fg) / .06);color:var(--dim)}.vz-tag{background:rgb(91 140 255 / .16);color:#8fb0ff}
+.vz-meta{margin:4px 0 8px;font-size:13px;color:var(--dim)}
+.vz-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vz-visit .vz-chips{margin-top:0}.vz-chips span{font-size:12px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}.vz-chips .ev{border-color:rgb(62 207 142 / .4);color:#3ecf8e}
+.vz-status{font-size:13px;color:var(--dim)}.vz-status.bad{color:var(--red)}
+.vz-foot{font-size:13px;color:var(--dim);margin:4px 0 30px}.vz-foot a{color:var(--dim)}.linkish{background:none;border:0;padding:0;font:inherit;color:var(--dim);text-decoration:underline;cursor:pointer}
+@media (max-width:700px){.vz-stats{grid-template-columns:repeat(2,1fr)}.vz-link{flex-direction:column}.vz-la{align-self:stretch}.vz-la .btn{flex:1}.vz-card{padding:18px}.vz-btn{padding-inline:10px}}
+@media (max-width:520px){.adm-nav .nav-right .vz-btn{font-size:0;gap:0;width:44px;padding:0;justify-content:center}.vz-btn svg{width:18px;height:18px}}
+.adm-nav .nav-right .btn-ghost.vz-btn{display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -1070,6 +1096,7 @@ textarea.ta-long{height:150px!important}
     <div class="nav-right">
       <button class="theme-btn help-btn" type="button" id="helpBtn" aria-label="How editing works" title="How editing works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v6"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></button>
       <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+      <button class="btn btn-ghost btn-sm vz-btn" type="button" id="visitorsBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visitors</button>
       <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">View site <span class="arr">↗</span></a>
         <button class="btn btn-ghost btn-sm" type="button" id="previewHome">Preview site <span class="arr">↗</span></button>
     </div>
@@ -1115,6 +1142,49 @@ textarea.ta-long{height:150px!important}
     </div>
     <div class="ed-layout" id="edLayout"><aside class="ed-side" id="edSide" hidden></aside><form class="ed" id="edForm" novalidate></form></div>
   </section>
+
+  <!-- VISITORS -->
+  <section id="v-visitors" class="hidden">
+    <div class="adm-top">
+      <div><button class="btn btn-ghost btn-sm" type="button" id="vzBack">← Back to editor</button><h1 style="margin-top:16px">Who <em class="serif">visited</em></h1></div>
+      <div class="r"><span class="vz-status" id="vzStatus" role="status" aria-live="polite"></span></div>
+    </div>
+    <p class="muted vz-intro">Anonymous visits to your site: when, roughly where from, what they looked at. Visitors see nothing and aren’t asked anything. To know who opened your portfolio, send each company its own link below.</p>
+
+    <div class="card-a glass vz-card" id="vzSetup" hidden>
+      <h2>Connect your visit counter</h2>
+      <ol class="vz-steps">
+        <li>Open <a href="https://abdallahjabr.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter → API</a> (you’re signed in there already).</li>
+        <li>Press <b>New API key</b>, tick <b>Read statistics</b> and <b>Export</b>, then press <b>Create</b>.</li>
+        <li>Copy the key and paste it here. It stays only in this browser, like your editor key.</li>
+      </ol>
+      <form id="vzKeyForm" class="vz-row" autocomplete="off">
+        <input id="vzKey" class="masked" type="text" placeholder="Paste the API key" aria-label="GoatCounter API key" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+        <button class="btn btn-primary btn-sm" type="submit">Connect</button>
+      </form>
+      <p class="vz-msg" id="vzKeyMsg" role="alert"></p>
+    </div>
+
+    <div class="card-a glass vz-card">
+      <h2>Links for companies</h2>
+      <p class="muted">Type who you’re sending your portfolio to. You get a link just for them, and you’ll see here when it’s opened, what they looked at and if they downloaded your CV. The company name never shows on the site.</p>
+      <form id="vzLinkForm" class="vz-row" autocomplete="off">
+        <input id="vzLinkName" type="text" placeholder="e.g. Foothill, Careem recruiter" aria-label="Company or person" maxlength="40">
+        <button class="btn btn-primary btn-sm" type="submit">Make link</button>
+      </form>
+      <p class="vz-msg" id="vzLinkMsg" role="alert"></p>
+      <div class="vz-links" id="vzLinks"></div>
+    </div>
+
+    <div id="vzData" hidden>
+      <div class="vz-stats" id="vzStats"></div>
+      <div class="card-a glass vz-card">
+        <div class="vz-h"><h2>Recent visits</h2><span><button type="button" class="btn btn-ghost btn-sm" id="vzRefresh">Refresh</button></span></div>
+        <div class="vz-visits" id="vzVisits"></div>
+      </div>
+      <p class="vz-foot"><a href="https://abdallahjabr.goatcounter.com" target="_blank" rel="noopener">Full charts on GoatCounter ↗</a> · <button type="button" class="linkish" id="vzForget">Disconnect on this browser</button></p>
+    </div>
+  </section>
 </div>
 
 
@@ -1147,11 +1217,12 @@ textarea.ta-long{height:150px!important}
   <div class="sv-in"><span class="sv-ic" aria-hidden="true"></span><span class="msg" id="saveMsg"></span><span class="sv-acts"><button type="button" class="sv-discard" id="saveDiscard" hidden>Discard</button><button type="button" class="sv-retry" id="saveRetry" hidden>Retry</button></span></div>
 </div>
 
-<script src="assets/js/config.js?v=20261211215623"></script>
-<script src="assets/js/icons.js?v=20261211215623"></script>
-<script src="assets/js/scenes.js?v=20261211215623"></script>
-<script src="assets/js/content.js?v=20261211215623"></script>
-<script src="assets/js/core.js?v=20261211215623"></script>
-<script src="assets/js/admin.js?v=20261211215623"></script>
+<script src="assets/js/config.js?v=20270101141519"></script>
+<script src="assets/js/icons.js?v=20270101141519"></script>
+<script src="assets/js/scenes.js?v=20270101141519"></script>
+<script src="assets/js/content.js?v=20270101141519"></script>
+<script src="assets/js/core.js?v=20270101141519"></script>
+<script src="assets/js/visitors.js?v=20270101141519"></script>
+<script src="assets/js/admin.js?v=20270101141519"></script>
 </body>
 </html>
