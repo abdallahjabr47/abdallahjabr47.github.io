@@ -45,7 +45,7 @@
   view.addEventListener('click', function (e) {
     var c = e.target.closest('[data-copy]'); if (c) { copy(SITE + '?to=' + c.dataset.copy, c); return; }
     var d = e.target.closest('[data-unlink]'); if (d) { ls.set(K_LINKS, links().filter(function (x) { return x.slug !== d.dataset.unlink; })); render(); return; }
-    if (e.target.closest('#vzRefresh')) sync(true);
+    if (e.target.closest('#vzRefresh')) sync();
     if (e.target.closest('#vzForget')) { ls.del(K_KEY); ls.del(K_ROWS); ls.del(K_SYNC); render(); }
   });
   function copy(text, el) {
@@ -69,37 +69,41 @@
       .then(function (r) { if (!r.ok) { var er = new Error('HTTP ' + r.status); er.status = r.status; return r.text().then(function (t) { er.body = t; throw er; }); } return o.raw ? r : r.json(); });
   }
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var HOUR = 3600000;
   function sync(force) {
     if (busy || !key()) return;
     var st = ls.get(K_SYNC, {});
-    if (!force && st.at && Date.now() - st.at < 60000) return;
+    if (!st.pending && st.at && Date.now() - st.at < HOUR) { render(); return; } // GoatCounter allows one export an hour
+    if (!st.pending && st.wait && Date.now() < st.wait) { render(); return; }
     busy = true; status('Loading visits…');
-    var body = st.last ? { start_from_hit_id: st.last } : {};
-    req('/export', { method: 'POST', body: body }).then(function (ex) {
+    var start = st.pending ? Promise.resolve({ id: st.pending }) : req('/export', { method: 'POST', body: st.last ? { start_from_hit_id: st.last } : {} }).then(function (ex) { st.pending = ex.id; ls.set(K_SYNC, st); return ex; });
+    start.then(function (ex) {
       var tries = 0;
       return (function poll() {
         return req('/export/' + ex.id).then(function (x) {
           if (x.finished_at) return x;
-          if (++tries > 40) throw new Error('timeout');
-          return wait(1500).then(poll);
+          if (++tries > 90) { var er = new Error('slow'); er.slow = true; throw er; }
+          return wait(2000).then(poll);
         });
       })();
     }).then(function (x) {
-      if (x.num_rows === 0) return { x: x, rows: [] };
+      if (!x.num_rows) return { x: x, rows: [] };
       return req('/export/' + x.id + '/download', { raw: true }).then(function (r) { return r.arrayBuffer(); }).then(gunzip).then(function (t) { return { x: x, rows: parse(t) }; });
     }).then(function (res) {
       var old = ls.get(K_ROWS, []), seen = {};
       old.forEach(function (r) { seen[r.d + r.p + r.s] = 1; });
       var add = res.rows.filter(function (r) { return !seen[r.d + r.p + r.s]; });
-      var all = old.concat(add).sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 6000);
-      ls.set(K_ROWS, all);
+      ls.set(K_ROWS, old.concat(add).sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 6000));
       ls.set(K_SYNC, { at: Date.now(), last: res.x.last_hit_id || st.last || 0 });
       busy = false; render();
     }).catch(function (er) {
       busy = false;
-      var msg = er.status === 401 ? 'The GoatCounter key stopped working. Add it again below.' : er.status === 429 ? 'GoatCounter asked to wait a little. Try Refresh in a minute.' : 'Couldn’t load the visits right now. Try Refresh.';
-      if (er.status === 401) ls.del(K_KEY);
-      render(); status(msg, true);
+      var cur = ls.get(K_SYNC, {});
+      if (er.status === 401) { ls.del(K_KEY); render(); status('The GoatCounter key stopped working. Add it again below.', true); return; }
+      if (er.slow) { render(); status('GoatCounter is still preparing the visits. Open this page again in a few minutes.'); return; }
+      if (cur.pending && er.status === 404) { delete cur.pending; ls.set(K_SYNC, cur); }
+      if (!cur.pending) { var m = /(\d+)m/.exec(er.body || ''); cur.wait = Date.now() + (m ? (+m[1] + 1) * 60000 : 20 * 60000); ls.set(K_SYNC, cur); }
+      render();
     });
   }
   function gunzip(buf) {
@@ -193,6 +197,9 @@
       return '<div class="vz-visit"><div class="vz-vh"><b>' + esc(when(v.first.d)) + '</b><span class="' + (s.tag ? 'vz-tag' : 'vz-src') + '">' + esc(s.text) + '</span></div><p class="vz-meta">' + esc(place(v.first.l)) + ' · ' + esc(device(v.first)) + ' · ' + (pages.length || 1) + (pages.length === 1 ? ' page' : ' pages') + ', ' + dur(span) + '</p><div class="vz-chips">' + pages.map(function (p) { return '<span>' + esc(p) + '</span>'; }).join('') + ev.map(function (p) { return '<span class="ev">' + esc(p) + '</span>'; }).join('') + '</div></div>';
     }).join('') : '<p class="vz-dim">No visits yet. New visits show here a minute or two after they happen.</p>';
     var st = ls.get(K_SYNC, {});
-    if (!busy) status(st.at ? 'Updated ' + when(new Date(st.at).toISOString()).replace(/^Today, /, 'at ') : '');
+    if (!busy) {
+      var nxt = st.pending ? 0 : Math.max(st.at ? st.at + HOUR : 0, st.wait || 0), mins = Math.ceil((nxt - Date.now()) / 60000);
+      status((st.at ? 'Updated ' + when(new Date(st.at).toISOString()).replace(/^Today, /, 'at ') : 'Not loaded yet') + (mins > 0 ? ' · next update in ' + (mins >= 60 ? 'about an hour' : mins + ' min') : ''));
+    }
   }
 })();
